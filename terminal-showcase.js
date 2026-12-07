@@ -27,7 +27,7 @@
   #termShow .ts-cur{display:inline-block;width:.36em;height:.82em;margin-left:.08em;background:#fb8b1e;opacity:var(--tp);animation:tsBlink 1.1s steps(1) infinite}
   #termShow .ts-ty.typing .ts-cur{animation:none}
   @keyframes tsBlink{50%{visibility:hidden}}
-  #termShow .section-header p{font-size:1.15rem!important;max-width:620px!important;line-height:1.7;word-break:keep-all;text-wrap:balance}
+  #termShow .section-header p{max-width:620px!important;line-height:1.7;word-break:keep-all;text-wrap:balance}
   #termShow .section-tag{display:block;letter-spacing:.32em!important}
   :root{--tsp:0;--tsm:calc(var(--tsp) * 100%)}
   .ticker-tape-wrap{background:color-mix(in oklab,#000 var(--tsm),#fff)!important}
