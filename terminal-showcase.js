@@ -10,8 +10,8 @@
   /* 스크롤 셰이딩: --tp 0 (홈페이지 톤) -> 1 (터미널 검정 · 주황) */
   var M = function(l, d){ return 'color-mix(in oklab,' + d + ' var(--tm),' + l + ')'; };
   var css = `
-  #termShow{--tp:0;--tm:calc(var(--tp) * 100%);--tsA:var(--bg,#f8f9fb);--tsB:var(--bg,#f8f9fb);position:relative;padding:760px 24px 200px;background:linear-gradient(180deg,var(--tsA) 0px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 0.2%,var(--tsA)) 38px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 1.2%,var(--tsA)) 76px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 3.5%,var(--tsA)) 113px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 7.6%,var(--tsA)) 151px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 13.5%,var(--tsA)) 189px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 21.0%,var(--tsA)) 227px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 29.8%,var(--tsA)) 264px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 39.7%,var(--tsA)) 302px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 50.0%,var(--tsA)) 340px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 60.3%,var(--tsA)) 378px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 70.2%,var(--tsA)) 416px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 79.0%,var(--tsA)) 453px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 86.5%,var(--tsA)) 491px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 92.4%,var(--tsA)) 529px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 96.5%,var(--tsA)) 567px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 98.8%,var(--tsA)) 604px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 99.8%,var(--tsA)) 642px,${M('var(--bg,#f8f9fb)','#000')} 680px,${M('var(--bg,#f8f9fb)','#000')} 100%)}
-  #termShow::before{content:'';position:absolute;left:0;right:0;top:0;height:680px;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 25%,#000 75%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 25%,#000 75%,transparent 100%)}
+  #termShow{--tp:0;--tm:calc(var(--tp) * 100%);--tsA:var(--bg,#f8f9fb);--tsB:var(--bg,#f8f9fb);position:relative;padding:1180px 24px 200px;background:linear-gradient(180deg,var(--tsA) 0px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 0.27%,var(--tsA)) 37px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 1.09%,var(--tsA)) 73px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 2.45%,var(--tsA)) 110px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 4.32%,var(--tsA)) 147px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 6.7%,var(--tsA)) 183px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 9.55%,var(--tsA)) 220px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 12.84%,var(--tsA)) 257px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 16.54%,var(--tsA)) 293px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 20.61%,var(--tsA)) 330px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 25.0%,var(--tsA)) 367px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 29.66%,var(--tsA)) 403px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 34.55%,var(--tsA)) 440px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 39.6%,var(--tsA)) 477px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 44.77%,var(--tsA)) 513px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 50.0%,var(--tsA)) 550px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 55.23%,var(--tsA)) 587px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 60.4%,var(--tsA)) 623px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 65.45%,var(--tsA)) 660px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 70.34%,var(--tsA)) 697px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 75.0%,var(--tsA)) 733px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 79.39%,var(--tsA)) 770px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 83.46%,var(--tsA)) 807px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 87.16%,var(--tsA)) 843px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 90.45%,var(--tsA)) 880px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 93.3%,var(--tsA)) 917px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 95.68%,var(--tsA)) 953px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 97.55%,var(--tsA)) 990px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 98.91%,var(--tsA)) 1027px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 99.73%,var(--tsA)) 1063px,${M('var(--bg,#f8f9fb)','#000')} 1100px,${M('var(--bg,#f8f9fb)','#000')} 100%)}
+  #termShow::before{content:'';position:absolute;left:0;right:0;top:0;height:1100px;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 85%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 85%,transparent 100%)}
   #termShow .ts-wrap{position:relative;z-index:1}
   #termShow .section-tag{color:${M('var(--accent,#6b8cda)','#fb8b1e')}!important}
   #termShow .section-header h2{color:${M('var(--primary,#2c3e6b)','#ffffff')}}
@@ -21,10 +21,26 @@
   #termShow .ts-title b{font-weight:800;color:${M('var(--primary,#2c3e6b)','#fb8b1e')};background:linear-gradient(180deg,rgba(255,170,90,calc(var(--tp) * 1)) 0%,transparent 100%);-webkit-background-clip:text;background-clip:text}
   #termShow .ts-logo{font-style:normal;flex:none;width:1.15em;height:1.15em;display:grid;place-items:center;font-size:.42em;font-weight:800;letter-spacing:0;border-radius:calc(14px - var(--tp) * 14px);background:${M('var(--primary,#2c3e6b)','#fb8b1e')};color:${M('#fff','#000')};box-shadow:0 0 0 1px rgba(251,139,30,calc(var(--tp) * .4)),0 0 40px -6px rgba(251,139,30,calc(var(--tp) * .7))}
   #termShow .ts-logo{width:2.6em;height:2.6em}
-  #termShow .ts-cur{display:inline-block;width:.36em;height:.82em;margin-left:-10px;background:#fb8b1e;opacity:var(--tp);animation:tsBlink 1.1s steps(1) infinite}
+  #termShow .ts-tw{position:relative;display:inline-block}
+  #termShow .ts-gh{font-style:normal;visibility:hidden}
+  #termShow .ts-ty{position:absolute;left:0;top:0;white-space:nowrap;display:inline-flex;align-items:center}
+  #termShow .ts-cur{display:inline-block;width:.36em;height:.82em;margin-left:.08em;background:#fb8b1e;opacity:var(--tp);animation:tsBlink 1.1s steps(1) infinite}
+  #termShow .ts-ty.typing .ts-cur{animation:none}
   @keyframes tsBlink{50%{visibility:hidden}}
   #termShow .section-header p{font-size:1.15rem!important;max-width:620px!important;line-height:1.7;word-break:keep-all;text-wrap:balance}
   #termShow .section-tag{display:block;letter-spacing:.32em!important}
+  :root{--tsp:0;--tsm:calc(var(--tsp) * 100%)}
+  .ticker-tape-wrap{background:color-mix(in oklab,#000 var(--tsm),#fff)!important}
+  .ticker-tape-wrap tv-ticker-tape{filter:invert(var(--tsi,0)) hue-rotate(calc(var(--tsi,0) * 180deg))}
+  .ticker-tape-wrap::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:5;background:color-mix(in oklab,#000 var(--tsm),#fff);opacity:var(--tso,0)}
+  nav{background:color-mix(in oklab,rgba(0,0,0,.96) var(--tsm),rgba(255,255,255,.96))!important;border-bottom-color:color-mix(in oklab,#262626 var(--tsm),var(--border,#e2e6f0))!important}
+  nav .logo-text .brand{color:color-mix(in oklab,#fff var(--tsm),var(--primary,#2c3e6b))!important}
+  nav .logo-text .sub{color:color-mix(in oklab,#9a9a9a var(--tsm),var(--text-sub,#5a6278))!important}
+  nav .logo-mark{position:relative;isolation:isolate;color:color-mix(in oklab,#000 var(--tsm),#fff)!important}
+  nav .logo-mark::after{content:'';position:absolute;inset:0;border-radius:inherit;background:#fb8b1e;opacity:var(--tsp);z-index:-1}
+  nav .nav-links a{color:color-mix(in oklab,#bdbdbd var(--tsm),var(--text-sub,#5a6278))!important}
+  nav .nav-links a:hover,nav .nav-links a.active{color:color-mix(in oklab,#fb8b1e var(--tsm),var(--primary,#2c3e6b))!important;background:color-mix(in oklab,#1a1a1a var(--tsm),var(--accent-soft,#e8edf8))!important}
+  nav .admin-btn{background:color-mix(in oklab,#111 var(--tsm),#fff)!important;border-color:color-mix(in oklab,#333 var(--tsm),var(--border,#e2e6f0))!important;color:color-mix(in oklab,#d6d6d6 var(--tsm),var(--text-sub,#5a6278))!important}
   #termShow .ts-grid{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center;margin-top:8px}
   #termShow .ts-list{display:flex;flex-direction:column;gap:4px}
   #termShow .ts-item{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;padding:14px 18px 16px;border-radius:calc(14px - var(--tp) * 12px);transition:background .25s,box-shadow .25s}
@@ -59,7 +75,7 @@
   #termShow .ts-dots i.on{width:22px;background:${M('var(--primary,#2c3e6b)','#fb8b1e')}}
   #termShow .ts-note{text-align:center;font-size:.78rem;color:${M('#8a91a5','#777')};margin-top:14px}
   #termShow .ts-note a{color:${M('var(--primary,#2c3e6b)','#fb8b1e')};font-weight:600;text-decoration:none;margin-left:8px}
-  @media (max-width:860px){ #termShow{padding:760px 16px 120px} #termShow .ts-title{font-size:2.6rem!important;gap:12px;white-space:normal} #termShow .section-header p{font-size:1rem!important} #termShow .ts-grid{grid-template-columns:1fr} #termShow .ts-list{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px} #termShow .ts-item{min-width:200px} #termShow .ts-stage{height:300px} }
+  @media (max-width:860px){ #termShow{padding:1180px 16px 120px} #termShow .ts-title{font-size:2.6rem!important;gap:12px;white-space:normal} #termShow .section-header p{font-size:1rem!important} #termShow .ts-grid{grid-template-columns:1fr} #termShow .ts-list{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px} #termShow .ts-item{min-width:200px} #termShow .ts-stage{height:300px} }
   @media (prefers-reduced-motion:reduce){ #termShow .ts-cur{animation:none} #termShow .ts-scr{transition:none} #termShow .ts-item.on i::after{animation:none;width:100%} }
   `;
   function bars(rows){ return rows.map(function(r){ return '<div style="display:grid;grid-template-columns:70px 1fr;align-items:center;gap:8px;margin:7px 0"><span style="font-size:.66rem;font-weight:700;color:' + M('#3a4256','#cfcfcf') + '">' + r[0] + '</span><div style="position:relative;height:9px;border-radius:9px;background:' + M('rgba(30,40,90,.08)','#1f1f1f') + '"><div style="position:absolute;left:' + r[1] + '%;width:' + r[2] + '%;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,' + M('#5b6cf0','#c46a12') + ',' + M('#3a7bff','#fb8b1e') + ')"></div></div></div>'; }).join(''); }
@@ -83,7 +99,7 @@
     var news = document.getElementById('news'); if (!news || document.getElementById('termShow')) return;
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var sec = document.createElement('section'); sec.id = 'termShow';
-    sec.innerHTML = '<div class="ts-wrap"><div class="section-header"><div class="section-tag">Members only</div><h2 class="ts-title"><span>SAFE <b>Terminal</b></span><i class="ts-cur"></i></h2><p>학회원 전용 금융 데이터 · 리서치 플랫폼. 시장부터 기업 분석, 모의투자까지 한 곳에서.</p></div>'
+    sec.innerHTML = '<div class="ts-wrap"><div class="section-header"><div class="section-tag">Members only</div><h2 class="ts-title"><span>SAFE <b class="ts-tw"><i class="ts-gh">Terminal</i><span class="ts-ty"><span class="ts-tt">Terminal</span><i class="ts-cur"></i></span></b></span></h2><p>학회원 전용 금융 데이터 · 리서치 플랫폼. 시장부터 기업 분석, 모의투자까지 한 곳에서.</p></div>'
       + '<div class="ts-grid"><div class="ts-list" role="tablist">' + S.map(function(x, i){ return '<button type="button" class="ts-item" role="tab" data-i="' + i + '"><b>' + x.t + '</b><span>' + x.d + '</span><i></i></button>'; }).join('') + '</div>'
       + '<div><div class="ts-win" aria-label="SAFE Terminal 예시 화면"><div class="ts-bar"><em style="background:#ff5f57"></em><em style="background:#febc2e"></em><em style="background:#28c840"></em><span>SAFE Terminal</span></div>'
       + '<div class="ts-nav"><b><em>SF</em>SAFE Terminal</b>' + S.map(function(x, i){ return '<span data-n="' + i + '">' + x.t.split(' ·')[0] + '</span>'; }).join('') + '</div>'
@@ -103,8 +119,20 @@
     var edge = function(){ var a = bgOf(sec.previousElementSibling) || bgOf(sec.parentElement), b = bgOf(sec.nextElementSibling) || bgOf(sec.parentElement); if (a) sec.style.setProperty('--tsA', a); if (b) sec.style.setProperty('--tsB', b); };
     var clamp = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, last = -1, raf = 0;
     var upd = function(){ raf = 0; var r = sec.getBoundingClientRect(), vh = window.innerHeight || 800;
-      var t = clamp((vh - r.top) / (vh * .9)); t = t * t * (3 - 2 * t); t = Math.round(t * 1000) / 1000;
-      if (t !== last){ last = t; sec.style.setProperty('--tp', t); } };
+      var t = clamp((vh - r.top) / (vh * 1.15)); t = t * t * (3 - 2 * t); t = Math.round(t * 1000) / 1000;
+      if (t !== last){ last = t; sec.style.setProperty('--tp', t); }
+      /* 상단 바: 바로 아래 배경이 검게 바뀐 만큼만 */
+      var nv = document.querySelector('nav'), nb = nv ? nv.getBoundingClientRect().bottom : 0, x = clamp((nb - r.top) / 1100), e = (.5 - .5 * Math.cos(Math.PI * x)) * t, R2 = document.documentElement.style;
+      e = Math.round(e * 1000) / 1000; R2.setProperty('--tsp', e); R2.setProperty('--tsi', e >= .5 ? 1 : 0); R2.setProperty('--tso', (1 - Math.abs(2 * e - 1)).toFixed(3));
+      /* 제목 'Terminal' 타이핑 */
+      if (t >= .85 && !TY.on && !TY.done) typeIt(); else if (t < .15 && (TY.done || TY.on)) typeReset(); };
+    var TY = { on: 0, done: 0, tm: 0 }, tt = sec.querySelector('.ts-tt'), ty = sec.querySelector('.ts-ty'), WORD = 'Terminal';
+    var RM = false; try { RM = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+    function typeReset(){ clearTimeout(TY.tm); TY.on = 0; TY.done = 0; if (tt) tt.textContent = ''; }
+    function typeIt(){ if (!tt) return; if (RM){ tt.textContent = WORD; TY.done = 1; return; } TY.on = 1; var k = 0; tt.textContent = ''; ty.classList.add('typing');
+      var step = function(){ k++; tt.textContent = WORD.slice(0, k); if (k < WORD.length) TY.tm = setTimeout(step, 120 + Math.random() * 60); else { TY.on = 0; TY.done = 1; ty.classList.remove('typing'); } };
+      TY.tm = setTimeout(step, 350); }
+    if (tt) tt.textContent = '';
     edge(); upd();
     window.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
     window.addEventListener('resize', function(){ edge(); upd(); });
