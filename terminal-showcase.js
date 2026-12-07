@@ -10,7 +10,7 @@
   /* 스크롤 셰이딩: --tp 0 (홈페이지 톤) -> 1 (터미널 검정 · 주황) */
   var M = function(l, d){ return 'color-mix(in oklab,' + d + ' var(--tm),' + l + ')'; };
   var css = `
-  #termShow{--tp:0;--tm:calc(var(--tp) * 100%);--tsA:var(--bg,#f8f9fb);--tsB:var(--bg,#f8f9fb);padding:96px 24px;background:linear-gradient(180deg,var(--tsA) 0,${M('var(--bg,#f8f9fb)','#000')} 200px,${M('var(--bg,#f8f9fb)','#000')} calc(100% - 200px),var(--tsB) 100%)}
+  #termShow{--tp:0;--tm:calc(var(--tp) * 100%);--tsA:var(--bg,#f8f9fb);--tsB:var(--bg,#f8f9fb);padding:440px 24px;background:linear-gradient(180deg,var(--tsA) 0px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 8%,var(--tsA)) 60px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 24%,var(--tsA)) 120px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 45%,var(--tsA)) 170px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 68%,var(--tsA)) 220px,color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 86%,var(--tsA)) 270px,${M('var(--bg,#f8f9fb)','#000')} 340px,${M('var(--bg,#f8f9fb)','#000')} calc(100% - 340px),color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 86%,var(--tsB)) calc(100% - 270px),color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 68%,var(--tsB)) calc(100% - 220px),color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 45%,var(--tsB)) calc(100% - 170px),color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 24%,var(--tsB)) calc(100% - 120px),color-mix(in oklab,${M('var(--bg,#f8f9fb)','#000')} 8%,var(--tsB)) calc(100% - 60px),var(--tsB) calc(100% - 0px))}
   #termShow .section-tag{color:${M('var(--accent,#6b8cda)','#fb8b1e')}}
   #termShow .section-header h2{color:${M('var(--primary,#2c3e6b)','#ffffff')}}
   #termShow .section-header p{color:${M('var(--text-sub,#5a6278)','#9a9a9a')}}
@@ -49,7 +49,7 @@
   #termShow .ts-dots i.on{width:22px;background:${M('var(--primary,#2c3e6b)','#fb8b1e')}}
   #termShow .ts-note{text-align:center;font-size:.78rem;color:${M('#8a91a5','#777')};margin-top:14px}
   #termShow .ts-note a{color:${M('var(--primary,#2c3e6b)','#fb8b1e')};font-weight:600;text-decoration:none;margin-left:8px}
-  @media (max-width:860px){ #termShow .ts-grid{grid-template-columns:1fr} #termShow .ts-list{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px} #termShow .ts-item{min-width:200px} #termShow .ts-stage{height:300px} }
+  @media (max-width:860px){ #termShow{padding:340px 16px} #termShow .ts-grid{grid-template-columns:1fr} #termShow .ts-list{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px} #termShow .ts-item{min-width:200px} #termShow .ts-stage{height:300px} }
   @media (prefers-reduced-motion:reduce){ #termShow .ts-scr{transition:none} #termShow .ts-item.on i::after{animation:none;width:100%} }
   `;
   function bars(rows){ return rows.map(function(r){ return '<div style="display:grid;grid-template-columns:70px 1fr;align-items:center;gap:8px;margin:7px 0"><span style="font-size:.66rem;font-weight:700;color:' + M('#3a4256','#cfcfcf') + '">' + r[0] + '</span><div style="position:relative;height:9px;border-radius:9px;background:' + M('rgba(30,40,90,.08)','#1f1f1f') + '"><div style="position:absolute;left:' + r[1] + '%;width:' + r[2] + '%;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,' + M('#5b6cf0','#c46a12') + ',' + M('#3a7bff','#fb8b1e') + ')"></div></div></div>'; }).join(''); }
@@ -93,7 +93,7 @@
     var edge = function(){ var a = bgOf(sec.previousElementSibling) || bgOf(sec.parentElement), b = bgOf(sec.nextElementSibling) || bgOf(sec.parentElement); if (a) sec.style.setProperty('--tsA', a); if (b) sec.style.setProperty('--tsB', b); };
     var clamp = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, last = -1, raf = 0;
     var upd = function(){ raf = 0; var r = sec.getBoundingClientRect(), vh = window.innerHeight || 800;
-      var a = clamp((vh - r.top) / (vh * .75)), b = clamp((r.bottom - vh * .15) / (vh * .6)), t = Math.min(a, b); t = t * t * (3 - 2 * t); t = Math.round(t * 1000) / 1000;
+      var a = clamp((vh - r.top) / (vh * .7)), b = clamp(r.bottom / (vh * .7)), t = Math.min(a, b); t = t * t * (3 - 2 * t); t = Math.round(t * 1000) / 1000;
       if (t !== last){ last = t; sec.style.setProperty('--tp', t); } };
     edge(); upd();
     window.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
