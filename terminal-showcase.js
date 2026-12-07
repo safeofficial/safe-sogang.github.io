@@ -15,6 +15,14 @@
   #termShow .section-header h2{color:${M('var(--primary,#2c3e6b)','#ffffff')}}
   #termShow .section-header p{color:${M('var(--text-sub,#5a6278)','#9a9a9a')}}
   #termShow .ts-wrap{max-width:1080px;margin:0 auto}
+  #termShow .ts-title{display:inline-flex;align-items:center;gap:22px;font-size:clamp(3rem,6.4vw,5.6rem)!important;font-weight:800!important;letter-spacing:-.04em;line-height:1;margin:6px 0 26px!important;white-space:nowrap}
+  #termShow .ts-title b{font-weight:800;color:${M('var(--primary,#2c3e6b)','#fb8b1e')};background:linear-gradient(180deg,rgba(255,170,90,calc(var(--tp) * 1)) 0%,transparent 100%);-webkit-background-clip:text;background-clip:text}
+  #termShow .ts-logo{font-style:normal;flex:none;width:1.15em;height:1.15em;display:grid;place-items:center;font-size:.42em;font-weight:800;letter-spacing:0;border-radius:calc(14px - var(--tp) * 14px);background:${M('var(--primary,#2c3e6b)','#fb8b1e')};color:${M('#fff','#000')};box-shadow:0 0 0 1px rgba(251,139,30,calc(var(--tp) * .4)),0 0 40px -6px rgba(251,139,30,calc(var(--tp) * .7))}
+  #termShow .ts-logo{width:2.6em;height:2.6em}
+  #termShow .ts-cur{display:inline-block;width:.36em;height:.82em;margin-left:-10px;background:#fb8b1e;opacity:var(--tp);animation:tsBlink 1.1s steps(1) infinite}
+  @keyframes tsBlink{50%{visibility:hidden}}
+  #termShow .section-header p{font-size:1.15rem!important;max-width:620px!important;line-height:1.7;word-break:keep-all;text-wrap:balance}
+  #termShow .section-tag{display:block;letter-spacing:.32em!important}
   #termShow .ts-grid{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center;margin-top:8px}
   #termShow .ts-list{display:flex;flex-direction:column;gap:4px}
   #termShow .ts-item{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;padding:14px 18px 16px;border-radius:calc(14px - var(--tp) * 12px);transition:background .25s,box-shadow .25s}
@@ -49,8 +57,8 @@
   #termShow .ts-dots i.on{width:22px;background:${M('var(--primary,#2c3e6b)','#fb8b1e')}}
   #termShow .ts-note{text-align:center;font-size:.78rem;color:${M('#8a91a5','#777')};margin-top:14px}
   #termShow .ts-note a{color:${M('var(--primary,#2c3e6b)','#fb8b1e')};font-weight:600;text-decoration:none;margin-left:8px}
-  @media (max-width:860px){ #termShow{padding:340px 16px} #termShow .ts-grid{grid-template-columns:1fr} #termShow .ts-list{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px} #termShow .ts-item{min-width:200px} #termShow .ts-stage{height:300px} }
-  @media (prefers-reduced-motion:reduce){ #termShow .ts-scr{transition:none} #termShow .ts-item.on i::after{animation:none;width:100%} }
+  @media (max-width:860px){ #termShow{padding:340px 16px} #termShow .ts-title{font-size:2.6rem!important;gap:12px;white-space:normal} #termShow .section-header p{font-size:1rem!important} #termShow .ts-grid{grid-template-columns:1fr} #termShow .ts-list{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px} #termShow .ts-item{min-width:200px} #termShow .ts-stage{height:300px} }
+  @media (prefers-reduced-motion:reduce){ #termShow .ts-cur{animation:none} #termShow .ts-scr{transition:none} #termShow .ts-item.on i::after{animation:none;width:100%} }
   `;
   function bars(rows){ return rows.map(function(r){ return '<div style="display:grid;grid-template-columns:70px 1fr;align-items:center;gap:8px;margin:7px 0"><span style="font-size:.66rem;font-weight:700;color:' + M('#3a4256','#cfcfcf') + '">' + r[0] + '</span><div style="position:relative;height:9px;border-radius:9px;background:' + M('rgba(30,40,90,.08)','#1f1f1f') + '"><div style="position:absolute;left:' + r[1] + '%;width:' + r[2] + '%;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,' + M('#5b6cf0','#c46a12') + ',' + M('#3a7bff','#fb8b1e') + ')"></div></div></div>'; }).join(''); }
   var V = {
@@ -73,7 +81,7 @@
     var news = document.getElementById('news'); if (!news || document.getElementById('termShow')) return;
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var sec = document.createElement('section'); sec.id = 'termShow';
-    sec.innerHTML = '<div class="ts-wrap"><div class="section-header"><div class="section-tag">Members only</div><h2>SAFE Terminal</h2><p>학회원 전용 금융 데이터 · 리서치 플랫폼. 시장부터 기업 분석, 모의투자까지 한 곳에서.</p></div>'
+    sec.innerHTML = '<div class="ts-wrap"><div class="section-header"><div class="section-tag">Members only</div><h2 class="ts-title"><span>SAFE <b>Terminal</b></span><i class="ts-cur"></i></h2><p>학회원 전용 금융 데이터 · 리서치 플랫폼. 시장부터 기업 분석, 모의투자까지 한 곳에서.</p></div>'
       + '<div class="ts-grid"><div class="ts-list" role="tablist">' + S.map(function(x, i){ return '<button type="button" class="ts-item" role="tab" data-i="' + i + '"><b>' + x.t + '</b><span>' + x.d + '</span><i></i></button>'; }).join('') + '</div>'
       + '<div><div class="ts-win" aria-label="SAFE Terminal 예시 화면"><div class="ts-bar"><em style="background:#ff5f57"></em><em style="background:#febc2e"></em><em style="background:#28c840"></em><span>SAFE Terminal</span></div>'
       + '<div class="ts-nav"><b><em>SF</em>SAFE Terminal</b>' + S.map(function(x, i){ return '<span data-n="' + i + '">' + x.t.split(' ·')[0] + '</span>'; }).join('') + '</div>'
