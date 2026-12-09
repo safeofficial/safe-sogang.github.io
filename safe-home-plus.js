@@ -1429,3 +1429,39 @@
     _seo: seoRun, _state: D
   };
 })();
+
+/* PDF 받을 때 파일 이름 = 학회명N기_제목 (예: SAFE3기_2026년10월경제보고서.pdf)
+   저장소에는 한글을 못 넣어 숫자_SAFE3___.pdf 처럼 저장돼 있어서, 받을 때 이름만 바꿔 줌 */
+(function () {
+  function clean(s) { return String(s || '').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '').trim(); }
+  function extOf(u, d) { var m = String(u || '').split('?')[0].match(/\.([a-z0-9]{2,5})$/i); return m ? m[1].toLowerCase() : d; }
+  function save(url, name, a) {
+    a.style.opacity = '.6';
+    fetch(url).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+      var u = URL.createObjectURL(b), l = document.createElement('a');
+      l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+    }).catch(function () { window.open(url, '_blank', 'noopener'); })
+      .then(function () { a.style.opacity = ''; });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.report-dl, a.news-file');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    try {
+      if (a.classList.contains('report-dl')) {
+        var c = a.closest('[data-report-id]'), id = c && Number(c.getAttribute('data-report-id'));
+        var r = (typeof reports !== 'undefined' ? reports : []).find(function (x) { return x.id === id; });
+        if (!r || r.file_type !== 'upload' || !r.file_url) return;
+        e.preventDefault();
+        save(r.file_url, 'SAFE' + (r.gen != null && r.gen !== '' ? r.gen + '기' : '') + '_' + clean(r.title) + '.' + extOf(r.file_url, 'pdf'), a);
+      } else {
+        var c2 = a.closest('[data-news-id]'), id2 = c2 && Number(c2.getAttribute('data-news-id'));
+        var n = (typeof news !== 'undefined' ? news : []).find(function (x) { return x.id === id2; });
+        if (!n || n.file_type !== 'upload' || !n.file_url) return;
+        e.preventDefault();
+        var ext = extOf(n.file_url, 'pdf'), fn = String(n.file_name || '');
+        save(n.file_url, /\.[a-z0-9]{2,5}$/i.test(fn) && fn !== '첨부파일' ? fn : 'SAFE_' + clean(n.title) + '.' + ext, a);
+      }
+    } catch (err) {}
+  }, true);
+})();
