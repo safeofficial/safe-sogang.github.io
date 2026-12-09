@@ -309,6 +309,8 @@
     var box = el(target); if (!box) return;
     box.classList.add('shp-notice');
     //  임원이 «소개글 수정» 에서 문구를 적어 두면 그 글로 (비어 있으면 기본 문구)
+    //  문구를 '.' 처럼 기호만 적어 두면 = 안내를 숨기되 아래 여백 한 줄은 그대로 둠
+    if (custom && /^[\s.·,\-_~]+$/.test(String(custom))) { box.textContent = '\u00a0'; return; }
     if (custom && String(custom).trim()) { box.textContent = String(custom).trim(); return; }
     box.textContent = cfg.amplitudeKey
       ? '방문 통계 안내 — 이 사이트는 익명 방문 기록을 학회 서버와 Amplitude(미국)에 남깁니다. 이름·학번은 보내지 않으며' +
